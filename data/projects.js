@@ -1,4 +1,5 @@
 window.PORTFOLIO_CATEGORIES = [
+  {id: "videos", label: "Videos"},
   {id: "cover-art", label: "Cover Art"},
   {id: "posters", label: "Posters"},
   {id: "merch-cd", label: "Merch & CD"},
@@ -16,6 +17,15 @@ const workImage = (id, index = null, label = "Artwork") => {
 };
 
 window.PORTFOLIO_PROJECTS = [
+  {id: "gasnior-na-medal-video", category: "videos", title: "Gaśnior feat. gzuball - Na medal [Official Music Video]", videoId: "mBTn0BZ8U0g", roles: ["Editor", "VFX", "Creative Direction"], images: [{thumb: "https://i.ytimg.com/vi/mBTn0BZ8U0g/hqdefault.jpg", label: "Video"}]},
+  {id: "gasnior-how-do-you-feel-video", category: "videos", title: "Gaśnior - HOW DO YOU FEEL [Official Music Video]", videoId: "Xyhh_1F0Djc", roles: ["Editor", "VFX", "Creative Direction"], images: [{thumb: "https://i.ytimg.com/vi/Xyhh_1F0Djc/hqdefault.jpg", label: "Video"}]},
+  {id: "gasnior-mindset-video", category: "videos", title: "GAŚNIOR - MINDSET (OFFICIAL VIDEO)", videoId: "hWmFREFJLWQ", roles: ["Editor", "Creative Direction"], images: [{thumb: "https://i.ytimg.com/vi/hWmFREFJLWQ/hqdefault.jpg", label: "Video"}]},
+  {id: "gasnior-3-lata-wstecz-video", category: "videos", title: "Gaśnior - 3 lata wstecz [prod. Kubsy]", videoId: "8Q5N4mMcGBk", roles: ["Editor", "Creative Direction"], images: [{thumb: "https://i.ytimg.com/vi/8Q5N4mMcGBk/hqdefault.jpg", label: "Video"}]},
+  {id: "gasnior-japonia-video", category: "videos", title: "Gaśnior - Japonia [prod. Cobra]", videoId: "68xUa_rPLZ0", roles: ["Editor", "Creative Direction"], images: [{thumb: "https://i.ytimg.com/vi/68xUa_rPLZ0/hqdefault.jpg", label: "Video"}]},
+  {id: "frvnek-origami-video", category: "videos", title: "FRVNEK - ORIGAMI (Official Music Video)", videoId: "BkwvIrbf5q8", roles: ["Editor", "Creative Direction"], images: [{thumb: "https://i.ytimg.com/vi/BkwvIrbf5q8/hqdefault.jpg", label: "Video"}]},
+  {id: "frvnek-pare-tatuazy-video", category: "videos", title: "FRVNEK - PARĘ TATUAŻY (Official Music Video)", videoId: "uHNWEaEup64", roles: ["Editor", "VFX"], images: [{thumb: "https://i.ytimg.com/vi/uHNWEaEup64/hqdefault.jpg", label: "Video"}]},
+  {id: "sy-sen-sie-spelni-video", category: "videos", title: "SY - Sen Się Spełni? (prod.Mongwok) [OFFICIAL VIDEO]", videoId: "xlSIO1Ks0Vg", roles: ["Editor", "VFX", "Creative Direction"], images: [{thumb: "https://i.ytimg.com/vi/xlSIO1Ks0Vg/hqdefault.jpg", label: "Video"}]},
+
   {id: "gasnior-bleeding", category: "cover-art", title: "Gaśnior – Bleeding", caption: "Cover art", images: [workImage("cover-01-gasnior-bleeding")]},
   {id: "gasnior-na-medal", category: "cover-art", title: "Gaśnior feat. gzuball – Na medal", caption: "Cover art", images: [workImage("cover-02-gasnior-na-medal")]},
   {id: "gasnior-presea25n", category: "cover-art", title: "Gaśnior – Presea25n", caption: "Cover art", images: [workImage("cover-03-gasnior-presea25n")]},

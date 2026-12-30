@@ -257,6 +257,42 @@
     focusWindow(state.id);
   }
 
+  function loadVideoPlayer(project, container) {
+    if (container.querySelector('iframe')) return;
+    const player = document.createElement('iframe');
+    player.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(project.videoId)}?autoplay=0&rel=0&playsinline=1`;
+    player.title = project.title;
+    player.loading = 'eager';
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share';
+    player.allowFullscreen = true;
+    container.replaceChildren(player);
+  }
+
+  function showVideoPoster(project, container) {
+    container.replaceChildren();
+    const poster = document.createElement('button');
+    poster.type = 'button';
+    poster.className = 'video-poster';
+    poster.setAttribute('aria-label', `Load video player for ${project.title}`);
+    const image = document.createElement('img');
+    image.src = primaryImage(project);
+    image.alt = `${project.title} thumbnail`;
+    image.decoding = 'async';
+    const play = document.createElement('span');
+    play.className = 'video-play-icon';
+    play.setAttribute('aria-hidden', 'true');
+    play.textContent = '▶';
+    poster.append(image, play);
+    poster.addEventListener('click', () => loadVideoPlayer(project, container), {once: true});
+    container.append(poster);
+  }
+
+  function releaseVideoPlayer(state) {
+    if (!state.project?.videoId) return;
+    state.element.querySelectorAll('.video-player-frame').forEach(container => showVideoPoster(state.project, container));
+  }
+
   function openProject(project, category) {
     const id = `work-${project.id}`;
     if (windows.has(id)) {
@@ -269,7 +305,15 @@
     const gallery = document.createElement('div');
     gallery.className = 'work-gallery';
     gallery.setAttribute('aria-label', `${project.title} images`);
-    (project.images || []).forEach((item, index) => {
+    if (project.videoId) {
+      const frame = document.createElement('figure');
+      frame.className = 'work-preview video-preview';
+      const playerFrame = document.createElement('div');
+      playerFrame.className = 'video-player-frame';
+      loadVideoPlayer(project, playerFrame);
+      frame.append(playerFrame);
+      gallery.append(frame);
+    } else (project.images || []).forEach((item, index) => {
       const frame = document.createElement('figure');
       frame.className = 'work-preview';
       if (project.surface === 'light') frame.classList.add('has-light-surface');
@@ -291,10 +335,25 @@
     caption.className = 'work-caption';
     const title = document.createElement('h2'); title.textContent = project.title;
     caption.append(title);
+    if (project.roles?.length) {
+      const roles = document.createElement('p');
+      roles.className = 'work-roles';
+      roles.textContent = project.roles.join(' · ');
+      caption.append(roles);
+    }
     if (project.caption) {
       const description = document.createElement('p');
       description.textContent = project.caption;
       caption.append(description);
+    }
+    if (project.videoId) {
+      const link = document.createElement('a');
+      link.className = 'youtube-link';
+      link.href = `https://www.youtube.com/watch?v=${encodeURIComponent(project.videoId)}`;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Open on YouTube ↗';
+      caption.append(link);
     }
     body.append(gallery, caption);
     const state = makeWindow(id, project.title, 'project', body, {project, category});
@@ -347,6 +406,8 @@
   function focusWindow(id) {
     const state = windows.get(id);
     if (!state) return;
+    const previous = windows.get(activeWindowId);
+    if (previous && previous.id !== id) releaseVideoPlayer(previous);
     state.open = true;
     state.minimized = false;
     state.element.hidden = false;
@@ -371,6 +432,7 @@
   function minimizeWindow(id) {
     const state = windows.get(id);
     if (!state) return;
+    releaseVideoPlayer(state);
     state.minimized = true;
     state.element.hidden = true;
     state.element.classList.remove('is-active');
