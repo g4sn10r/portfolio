@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="description" content="Visual design and selected work by Mikołaj Gasiński.">
+  <title>Mikołaj Gasiński — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&display=swap&subset=latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data/projects.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#desktop">Skip to desktop</a>
+  <header class="menu-bar">
+    <button class="owner-name" type="button" aria-label="Open portfolio folders">Mikołaj Gasiński</button>
+    <div class="menu-status"><time id="live-clock" aria-label="Local time"></time><div class="mood-switch" role="group" aria-label="Wallpaper mood"><button type="button" class="mood-dot is-active" data-mood="darkroom" aria-label="Darkroom mood" aria-pressed="true"></button><button type="button" class="mood-dot" data-mood="grain" aria-label="Grain mood" aria-pressed="false"></button><button type="button" class="mood-dot" data-mood="soft-slate" aria-label="Soft Slate mood" aria-pressed="false"></button></div><button type="button" class="copy-email" aria-label="Copy email address">Copy email</button></div>
+  </header>
+
+  <main class="desktop-area" id="desktop" aria-label="Portfolio desktop">
+    <div class="darkroom-backdrop" aria-hidden="true"><img id="darkroom-image" alt=""></div>
+
+    <section class="app-window menu-window is-active" id="menu-window" data-window="menu-window" aria-label="Portfolio folders">
+      <header class="window-bar">
+        <div class="window-controls"><button class="window-control close-window" type="button" aria-label="Close window"></button><button class="window-control minimize-window" type="button" aria-label="Minimize window"></button><button class="window-control maximize-window" type="button" aria-label="Expand window" aria-pressed="false"></button></div>
+        <span class="window-title">Folders</span>
+        <span class="window-bar-spacer" aria-hidden="true"></span>
+      </header>
+      <div class="window-body menu-body"><div class="category-links" id="category-links"></div></div>
+    </section>
+
+    <section class="app-window about-window" id="about-window" data-window="about-window" aria-label="About" hidden>
+      <header class="window-bar"><div class="window-controls"><button class="window-control close-window" type="button" aria-label="Close About window"></button><button class="window-control minimize-window" type="button" aria-label="Minimize About window"></button><button class="window-control maximize-window" type="button" aria-label="Expand About window" aria-pressed="false"></button></div><span class="window-title">About</span><span class="window-bar-spacer" aria-hidden="true"></span></header>
+      <div class="window-body about-body" lang="pl">
+        <button class="mobile-back" type="button" data-back="menu-window">← &nbsp; Folders</button>
+        <h1 class="about-heading">mikołaj gasiński</h1>
+        <div class="about-copy">
+          <h2 class="about-section-title">Profil:</h2>
+          <p>Od 2018 roku zajmuję się projektowaniem graficznym, postprodukcją zdjęć oraz montażem i edycją wideo. Tworzę okładki, wydania fizyczne albumów, plakaty, merch oraz podstawowe realizacje 3D w programie Blender. Pracuję w oparciu o brief, dbam o detale, spójność i terminowość — skutecznie zarówno samodzielnie, jak i w zespole, również pod presją czasu.</p>
+          <h2 class="about-section-title">Programy:</h2>
+          <ul class="about-programs">
+            <li>Photoshop — zaawansowany</li>
+            <li>After Effects — zaawansowany</li>
+            <li>Premiere Pro — zaawansowany</li>
+            <li>Canva — średnio zaawansowany</li>
+            <li>Blender — podstawy</li>
+          </ul>
+        </div>
+        <p class="about-fact">Credits: Rabit, Biedra, Gaśnior, frvnek, Spirit Agency</p>
+        <p class="about-fact">Poznań</p>
+      </div>
+    </section>
+
+    <section class="app-window contact-window" id="contact-window" data-window="contact-window" aria-label="Contact" hidden>
+      <header class="window-bar"><div class="window-controls"><button class="window-control close-window" type="button" aria-label="Close Contact window"></button><button class="window-control minimize-window" type="button" aria-label="Minimize Contact window"></button><button class="window-control maximize-window" type="button" aria-label="Expand Contact window" aria-pressed="false"></button></div><span class="window-title">Contact</span><span class="window-bar-spacer" aria-hidden="true"></span></header>
+      <div class="window-body contact-body"><button class="mobile-back" type="button" data-back="menu-window">← &nbsp; Folders</button><p class="contact-prompt">Have a project in mind? Let’s talk.</p><a class="contact-address" href="mailto:mikolajgasinski7@gmail.com">mikolajgasinski7@gmail.com</a><button type="button" class="copy-email contact-copy">Copy email</button></div>
+    </section>
+
+  </main>
+
+  <nav class="dock" aria-label="Dock">
+    <div class="dock-open-windows" id="dock-open-windows" aria-label="Open and minimized windows"></div>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <button class="dock-action" type="button" data-action="about" title="About" aria-label="Open About window"><span class="dock-glyph about-glyph" aria-hidden="true">i</span></button>
+    <button class="dock-action" type="button" data-action="contact" title="Contact" aria-label="Open Contact window"><span class="dock-glyph email-glyph" aria-hidden="true">@</span></button>
+  </nav>
+</body>
+</html>
