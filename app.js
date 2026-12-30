@@ -10,6 +10,41 @@
   let activeWindowId = 'menu-window';
   let zIndex = 5;
   let clearDarkroom;
+  const debugMode = new URLSearchParams(window.location.search).get('debug') === '1';
+  let debugPanel;
+  let debugLogList;
+  let debugActiveLabel;
+
+  function debugLog(message) {
+    if (!debugMode || !debugLogList) return;
+    const item = document.createElement('div');
+    item.textContent = `${new Date().toLocaleTimeString()} ${message}`;
+    debugLogList.append(item);
+    while (debugLogList.children.length > 10) debugLogList.firstElementChild.remove();
+  }
+
+  if (debugMode) {
+    debugPanel = document.createElement('aside');
+    debugPanel.setAttribute('aria-label', 'Debug events');
+    debugPanel.style.cssText = 'position:fixed;z-index:99999;left:8px;bottom:8px;width:min(330px,calc(100vw - 16px));max-height:34vh;overflow:auto;padding:9px 11px;border:1px solid #67686c;border-radius:8px;background:rgba(12,13,15,.94);color:#f5f5f7;font:11px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;box-shadow:0 4px 20px #0008;pointer-events:none;';
+    const heading = document.createElement('strong');
+    heading.textContent = 'Debug';
+    debugActiveLabel = document.createElement('div');
+    debugActiveLabel.textContent = 'Active window: menu-window';
+    debugLogList = document.createElement('div');
+    debugPanel.append(heading, debugActiveLabel, debugLogList);
+    document.body.append(debugPanel);
+    window.addEventListener('error', event => debugLog(`JS error: ${event.message}`));
+    window.addEventListener('unhandledrejection', event => debugLog(`Promise error: ${event.reason?.message || event.reason}`));
+    document.addEventListener('pointerdown', event => {
+      const target = event.target.closest?.('.category-link, .folder-item');
+      if (target) debugLog(`pointerdown: ${target.getAttribute('aria-label') || target.textContent.trim()}`);
+    }, true);
+    document.addEventListener('click', event => {
+      const target = event.target.closest?.('.category-link, .folder-item');
+      if (target) debugLog(`click: ${target.getAttribute('aria-label') || target.textContent.trim()}`);
+    }, true);
+  }
 
   function primaryImage(project) {
     return project.images?.[0]?.thumb || null;
@@ -273,8 +308,10 @@
     section.querySelector('.close-window').addEventListener('click', () => closeWindow(state.id));
     section.querySelector('.minimize-window').addEventListener('click', () => minimizeWindow(state.id));
     section.querySelector('.maximize-window').addEventListener('click', event => toggleMaximize(state, event.currentTarget));
-    section.addEventListener('pointerdown', () => focusWindow(state.id));
-    section.addEventListener('focusin', () => focusWindow(state.id));
+    if (window.matchMedia('(min-width: 760px) and (pointer: fine)').matches) {
+      section.addEventListener('pointerdown', () => focusWindow(state.id));
+      section.addEventListener('focusin', () => focusWindow(state.id));
+    }
     const titlebar = section.querySelector('.window-bar');
     titlebar.addEventListener('pointerdown', event => {
       if (!window.matchMedia('(min-width: 760px) and (pointer: fine)').matches || event.target.closest('.window-controls') || section.classList.contains('is-maximized')) return;
@@ -314,6 +351,7 @@
     state.minimized = false;
     state.element.hidden = false;
     activeWindowId = id;
+    if (debugActiveLabel) debugActiveLabel.textContent = `Active window: ${id}`;
     windows.forEach((windowState, windowId) => {
       const active = windowId === id;
       windowState.element.classList.toggle('is-active', active);
