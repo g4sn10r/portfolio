@@ -99,11 +99,13 @@
     });
 
     row.append(folder, name, fan);
-    row.addEventListener('pointerenter', () => setDarkroom(category));
-    row.addEventListener('pointerdown', () => setDarkroom(category));
-    row.addEventListener('focus', () => setDarkroom(category));
-    row.addEventListener('pointerleave', clearDarkroomSoon);
-    row.addEventListener('blur', clearDarkroomSoon);
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      row.addEventListener('pointerenter', () => setDarkroom(category));
+      row.addEventListener('pointerdown', () => setDarkroom(category));
+      row.addEventListener('focus', () => setDarkroom(category));
+      row.addEventListener('pointerleave', clearDarkroomSoon);
+      row.addEventListener('blur', clearDarkroomSoon);
+    }
     row.addEventListener('click', () => openFolder(category));
     categoryRows.set(category.id, row);
     return row;
